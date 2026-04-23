@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidad - TeLoPresto</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --primary: #00e676;
+            --primary-dim: #00c853;
+            --primary-glow: rgba(0, 230, 118, 0.15);
+            --primary-glow-strong: rgba(0, 230, 118, 0.3);
+            --bg-dark: #0a0f0d;
+            --bg-card: #111a15;
+            --bg-card-hover: #152019;
+            --border: rgba(0, 230, 118, 0.12);
+            --border-bright: rgba(0, 230, 118, 0.25);
+            --text: #e0e8e3;
+            --text-dim: #8a9b90;
+            --text-bright: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Animated background grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        /* Top glow */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 600px;
+            background: radial-gradient(ellipse, var(--primary-glow) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 50px 30px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-bright);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 200px;
+            background: radial-gradient(ellipse, var(--primary-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-dim), var(--primary));
+            border-radius: 16px;
+            margin-bottom: 20px;
+            position: relative;
+            box-shadow: 0 0 30px var(--primary-glow-strong);
+        }
+
+        .logo svg {
+            width: 36px;
+            height: 36px;
+            fill: var(--bg-dark);
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-bright);
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+
+        .header .subtitle {
+            font-size: 1.05rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            position: relative;
+        }
+
+        .header .update-date {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            font-family: 'JetBrains Mono', monospace;
+            position: relative;
+        }
+
+        .update-date .dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-right: 8px;
+            box-shadow: 0 0 8px var(--primary);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--primary); }
+            50% { opacity: 0.5; box-shadow: 0 0 4px var(--primary); }
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 36px;
+        }
+
+        .nav-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 14px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 6px;
+        }
+
+        .nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.88rem;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav a::before {
+            content: '›';
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            opacity: 0;
+            transform: translateX(-4px);
+            transition: all 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--text-bright);
+            background: var(--primary-glow);
+        }
+
+        .nav a:hover::before {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Sections */
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+            position: relative;
+        }
+
+        .section:hover {
+            border-color: var(--border-bright);
+        }
+
+        .section-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--primary);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .section h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-bright);
+            margin-bottom: 20px;
+            letter-spacing: -0.3px;
+        }
+
+        .section h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 24px 0 12px;
+        }
+
+        .section h3:first-of-type {
+            margin-top: 4px;
+        }
+
+        .section p {
+            margin-bottom: 14px;
+            color: var(--text);
+            font-size: 0.94rem;
+        }
+
+        .section ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 14px;
+        }
+
+        .section ul li {
+            padding: 8px 0 8px 22px;
+            position: relative;
+            font-size: 0.94rem;
+            color: var(--text);
+        }
+
+        .section ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 16px;
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 6px var(--primary-glow-strong);
+        }
+
+        .section ul li strong {
+            color: var(--text-bright);
+            font-weight: 600;
+        }
+
+        /* Permissions table */
+        .permissions-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 16px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .permissions-table th {
+            background: rgba(0, 230, 118, 0.08);
+            color: var(--primary);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            padding: 14px 18px;
+            text-align: left;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .permissions-table td {
+            padding: 14px 18px;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .permissions-table td:first-child {
+            color: var(--text-bright);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .permissions-table tr:hover td {
+            background: rgba(0, 230, 118, 0.03);
+        }
+
+        /* Third party cards */
+        .third-party-card {
+            background: rgba(0, 230, 118, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin: 12px 0;
+            transition: all 0.2s;
+        }
+
+        .third-party-card:hover {
+            border-color: var(--border-bright);
+            background: rgba(0, 230, 118, 0.06);
+        }
+
+        .third-party-card .tp-name {
+            font-weight: 600;
+            color: var(--text-bright);
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .third-party-card .tp-detail {
+            font-size: 0.88rem;
+            color: var(--text-dim);
+            margin-bottom: 4px;
+        }
+
+        .third-party-card .tp-detail strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* Rights list */
+        .rights-grid {
+            display: grid;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .right-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 16px;
+            background: rgba(0, 230, 118, 0.04);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+
+        .right-item:hover {
+            border-color: var(--border-bright);
+        }
+
+        .right-icon {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            background: var(--primary-glow-strong);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .right-text strong {
+            display: block;
+            color: var(--text-bright);
+            font-size: 0.92rem;
+            margin-bottom: 2px;
+        }
+
+        .right-text span {
+            font-size: 0.86rem;
+            color: var(--text-dim);
+        }
+
+        /* Contact section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--bg-card), rgba(0, 230, 118, 0.05));
+            border: 1px solid var(--border-bright);
+        }
+
+        .contact-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            background: var(--primary-glow-strong);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--primary);
+        }
+
+        .contact-info .contact-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .contact-info .contact-value {
+            color: var(--text-bright);
+            font-weight: 500;
+            font-size: 0.92rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px 0;
+            color: var(--text-dim);
+            font-size: 0.82rem;
+        }
+
+        .footer-line {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            margin: 0 auto 20px;
+        }
+
+        .footer p {
+            margin-bottom: 6px;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .container {
+                padding: 20px 14px 60px;
+            }
+
+            .header {
+                padding: 36px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.6rem;
+            }
+
+            .section {
+                padding: 22px 18px;
+            }
+
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-links {
+                grid-template-columns: 1fr;
+            }
+
+            .permissions-table td:first-child {
+                white-space: normal;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 11h2v2H3v-2zm4-4h2v10H7V7zm4-2h2v14h-2V5zm4 2h2v10h-2V7zm4 4h2v2h-2v-2z"/>
+                </svg>
+            </div>
+            <h1>Política de Privacidad</h1>
+            <div class="subtitle">TeLoPresto</div>
+            <div class="update-date">
+                <span class="dot"></span>
+                Última actualización: 23 de abril de 2026
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-title">Contenido</div>
+            <div class="nav-grid">
+                <a href="#info-recopilada">Información recopilada</a>
+                <a href="#uso-info">Uso de la información</a>
+                <a href="#almacenamiento">Almacenamiento de datos</a>
+                <a href="#terceros">Terceros</a>
+                <a href="#permisos">Permisos del dispositivo</a>
+                <a href="#seguridad">Seguridad</a>
+                <a href="#retencion">Retención de datos</a>
+                <a href="#derechos">Derechos del usuario</a>
+                <a href="#menores">Protección de menores</a>
+                <a href="#cambios">Cambios en la política</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+        </nav>
+
+        <!-- 1. Información recopilada -->
+        <section class="section" id="info-recopilada">
+            <div class="section-number">Sección 01</div>
+            <h2>Información que recopilamos</h2>
+
+            <h3>Información proporcionada por el usuario (cobrador)</h3>
+            <ul>
+                <li><strong>Usuario y contraseña:</strong> credenciales del cobrador para autenticarse.</li>
+                <li><strong>PIN:</strong> código de seguridad adicional para operaciones sensibles.</li>
+            </ul>
+
+            <h3>Información de clientes (registrada por el cobrador)</h3>
+            <ul>
+                <li><strong>Datos personales del cliente:</strong> nombre, apellido, teléfono, carnet de identidad (CI) y correo.</li>
+                <li><strong>Fotografías:</strong> CI anverso/reverso, foto de la casa y del negocio del cliente.</li>
+                <li><strong>Ubicaciones GPS:</strong> coordenadas de la casa y del negocio del cliente para visitas y cobros.</li>
+                <li><strong>Datos de préstamos:</strong> montos, intereses, cuotas, fechas de pago y saldos.</li>
+                <li><strong>Historial de cobros:</strong> pagos registrados, comprobantes y estados de confirmación.</li>
+            </ul>
+
+            <h3>Información del dispositivo</h3>
+            <ul>
+                <li><strong>Token de notificaciones push (FCM):</strong> identificador único del dispositivo para enviar notificaciones.</li>
+                <li><strong>Plataforma del dispositivo:</strong> sistema operativo (Android).</li>
+            </ul>
+
+            <h3>Información generada por el uso de la App</h3>
+            <ul>
+                <li><strong>Comprobantes de pago:</strong> fotos tomadas por el cobrador al recibir pagos QR o en efectivo.</li>
+                <li><strong>Registros de cobros:</strong> monto, tipo de pago, fecha, hora y cobrador que lo recibió.</li>
+            </ul>
+        </section>
+
+        <!-- 2. Uso de la información -->
+        <section class="section" id="uso-info">
+            <div class="section-number">Sección 02</div>
+            <h2>Cómo utilizamos la información</h2>
+            <ul>
+                <li><strong>Autenticación del cobrador:</strong> verificar su identidad mediante usuario, contraseña y PIN.</li>
+                <li><strong>Gestión de cartera:</strong> mostrar los clientes asignados, préstamos, cuotas del día y atrasos.</li>
+                <li><strong>Registro de cobros:</strong> guardar los pagos recibidos con monto, tipo (efectivo/QR), fecha y hora.</li>
+                <li><strong>Comprobantes:</strong> permitir tomar fotos de comprobantes de pago desde la cámara y guardarlos asociados al cobro.</li>
+                <li><strong>Registro de clientes:</strong> tomar fotos del CI, casa y negocio, y registrar ubicaciones GPS para futuras visitas.</li>
+                <li><strong>Notificaciones:</strong> enviar avisos de nuevos pagos, cuotas por cobrar y alertas operativas.</li>
+            </ul>
+        </section>
+
+        <!-- 3. Almacenamiento -->
+        <section class="section" id="almacenamiento">
+            <div class="section-number">Sección 03</div>
+            <h2>Almacenamiento de datos</h2>
+
+            <h3>Almacenamiento local en el dispositivo</h3>
+            <ul>
+                <li><strong>Sesión del cobrador:</strong> usuario, token de autenticación y datos de la jornada se guardan localmente para operar.</li>
+                <li><strong>Caché de clientes:</strong> para consulta rápida de la cartera asignada sin depender de internet permanente.</li>
+            </ul>
+
+            <h3>Almacenamiento en servidores</h3>
+            <ul>
+                <li>Los datos de cobradores, clientes, préstamos, pagos y comprobantes se almacenan en servidores seguros administrados por PetroBox Inc. dentro de Bolivia.</li>
+                <li>Las imágenes (comprobantes, fotos de CI, casa y negocio) se guardan en almacenamiento cifrado.</li>
+                <li>Los tokens de notificación se registran en nuestro servidor para el envío de notificaciones push.</li>
+            </ul>
+        </section>
+
+        <!-- 4. Terceros -->
+        <section class="section" id="terceros">
+            <div class="section-number">Sección 04</div>
+            <h2>Compartición de datos con terceros</h2>
+            <p>Compartimos información con los siguientes terceros, exclusivamente para el funcionamiento de la App:</p>
+
+            <div class="third-party-card">
+                <div class="tp-name">Firebase (Google)</div>
+                <div class="tp-detail"><strong>Datos compartidos:</strong> tokens de dispositivo para notificaciones push.</div>
+                <div class="tp-detail"><strong>Propósito:</strong> envío de notificaciones de nuevos pagos, recordatorios y alertas operativas.</div>
+            </div>
+
+            <div class="third-party-card">
+                <div class="tp-name">Banco Ganadero S.A.</div>
+                <div class="tp-detail"><strong>Datos compartidos:</strong> referencias de transacciones QR vinculadas a pagos de clientes.</div>
+                <div class="tp-detail"><strong>Propósito:</strong> verificación automática de pagos QR realizados por los clientes.</div>
+            </div>
+
+            <p>No vendemos, alquilamos ni compartimos información personal con terceros con fines publicitarios o de marketing.</p>
+        </section>
+
+        <!-- 5. Permisos -->
+        <section class="section" id="permisos">
+            <div class="section-number">Sección 05</div>
+            <h2>Permisos del dispositivo</h2>
+            <table class="permissions-table">
+                <thead>
+                    <tr>
+                        <th>Permiso</th>
+                        <th>Propósito</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Internet</td>
+                        <td>Conexión con los servidores para autenticación, consulta de cartera y registro de cobros.</td>
+                    </tr>
+                    <tr>
+                        <td>Cámara</td>
+                        <td>Tomar fotos de comprobantes de pago, carnet de identidad (CI), casa y negocio del cliente.</td>
+                    </tr>
+                    <tr>
+                        <td>Ubicación (GPS)</td>
+                        <td>Registrar coordenadas de la casa y negocio del cliente, y validar visitas del cobrador durante la jornada.</td>
+                    </tr>
+                    <tr>
+                        <td>Almacenamiento / Imágenes</td>
+                        <td>Adjuntar fotos de la galería a los registros de cobros y fichas de clientes.</td>
+                    </tr>
+                    <tr>
+                        <td>Notificaciones</td>
+                        <td>Recibir avisos de nuevos pagos, cuotas por cobrar y alertas operativas.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 6. Seguridad -->
+        <section class="section" id="seguridad">
+            <div class="section-number">Sección 06</div>
+            <h2>Seguridad de los datos</h2>
+            <p>Implementamos medidas de seguridad para proteger su información:</p>
+            <ul>
+                <li><strong>Transmisión cifrada:</strong> todas las comunicaciones con los servidores se realizan a través de conexiones HTTPS cifradas.</li>
+                <li><strong>Autenticación por tokens:</strong> se utilizan tokens JWT (JSON Web Token) para autenticar las solicitudes.</li>
+                <li><strong>Sesiones seguras:</strong> los tokens de sesión tienen vigencia limitada.</li>
+            </ul>
+        </section>
+
+        <!-- 7. Retención -->
+        <section class="section" id="retencion">
+            <div class="section-number">Sección 07</div>
+            <h2>Retención de datos</h2>
+            <ul>
+                <li><strong>Datos de sesión local:</strong> se eliminan cuando el usuario cierra sesión en la App.</li>
+                <li><strong>Datos en servidores:</strong> los registros de préstamos y pagos se conservan mientras exista la relación comercial activa con el usuario.</li>
+                <li><strong>Imágenes en el dispositivo:</strong> los comprobantes y códigos QR guardados permanecen en el dispositivo hasta que el usuario los elimine manualmente.</li>
+            </ul>
+        </section>
+
+        <!-- 8. Derechos -->
+        <section class="section" id="derechos">
+            <div class="section-number">Sección 08</div>
+            <h2>Derechos del usuario</h2>
+            <div class="rights-grid">
+                <div class="right-item">
+                    <div class="right-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.27 1.08-4.28 2.76-5.56L6.34 5.02A8.95 8.95 0 0 0 3 12a9 9 0 0 0 18 0c0-2.74-1.23-5.18-3.17-6.83z"/></svg>
+                    </div>
+                    <div class="right-text">
+                        <strong>Cerrar sesión</strong>
+                        <span>Eliminar los datos de sesión almacenados localmente en cualquier momento.</span>
+                    </div>
+                </div>
+                <div class="right-item">
+                    <div class="right-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                    </div>
+                    <div class="right-text">
+                        <strong>Eliminar imágenes</strong>
+                        <span>Borrar los comprobantes y códigos QR guardados en su dispositivo.</span>
+                    </div>
+                </div>
+                <div class="right-item">
+                    <div class="right-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z"/></svg>
+                    </div>
+                    <div class="right-text">
+                        <strong>Solicitar información</strong>
+                        <span>Contactarnos para conocer qué datos personales tenemos almacenados.</span>
+                    </div>
+                </div>
+                <div class="right-item">
+                    <div class="right-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    </div>
+                    <div class="right-text">
+                        <strong>Solicitar eliminación</strong>
+                        <span>Pedir la eliminación de sus datos personales de nuestros servidores, sujeto a obligaciones legales y regulatorias.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Menores -->
+        <section class="section" id="menores">
+            <div class="section-number">Sección 09</div>
+            <h2>Protección de menores</h2>
+            <p>La App no está dirigida a menores de 18 años. No recopilamos intencionalmente información de personas menores de edad. Si tiene conocimiento de que un menor ha proporcionado información personal a través de la App, contáctenos para proceder a su eliminación.</p>
+        </section>
+
+        <!-- 10. Cambios -->
+        <section class="section" id="cambios">
+            <div class="section-number">Sección 10</div>
+            <h2>Cambios en esta Política de Privacidad</h2>
+            <p>Nos reservamos el derecho de actualizar esta Política de Privacidad en cualquier momento. Las modificaciones serán efectivas a partir de su publicación. Se recomienda revisar esta política periódicamente.</p>
+        </section>
+
+        <!-- 11. Contacto -->
+        <section class="section contact-section" id="contacto">
+            <div class="section-number">Sección 11</div>
+            <h2>Contacto</h2>
+            <p>Si tiene preguntas o inquietudes sobre esta Política de Privacidad o sobre el tratamiento de sus datos personales, puede contactarnos:</p>
+            <div class="contact-links">
+                <a href="mailto:desarrolloia@petroboxinc.com" class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-label">Correo electrónico</div>
+                        <div class="contact-value">desarrolloia@petroboxinc.com</div>
+                    </div>
+                </a>
+                <a href="tel:+59177384819" class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-label">Teléfono</div>
+                        <div class="contact-value">+591 7 738 4819</div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-line"></div>
+            <p>Esta política de privacidad cumple con los requisitos de Google Play Store</p>
+            <p>y las normativas aplicables de protección de datos.</p>
+            <p style="margin-top: 12px; color: var(--primary); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;">
+                &copy; 2026 TeLoPresto — PetroBox Inc.
+            </p>
+        </footer>
+
+    </div>
+</body>
+</html>
